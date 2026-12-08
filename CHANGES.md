@@ -3,6 +3,10 @@
 Open Pstack lands on green: Mergify merges a ready PR to main once verify and exact-head live-gate pass and no review thread is unresolved, and a workflow resolves Unfret's own threads. A PR that touches `.github/` or the Mergify config also waits for Unfret, and workflow changes require operator queueing.
 This port applies the Cursor → Claude Code substitutions in skill bodies. Earlier drafts left them flagged; this revision resolves them. A later pass added a Codex build that shares the same skills; see [Codex port](#codex-port) below.
 
+## 1.21.0-adam.20261207 registers Gemini 4 Neon on Antigravity
+
+Adam's fork at `1.21.0-adam.20261207` registers `agy:gemini-4-neon` (`low`, `medium`, `high`, `xhigh`, default `high`) in the runner model registry and updates Arena Phase B to use `provider-dispatch.md`'s completion rule so pinned-argv Antigravity receipts count. Matches upstream commits `3f9d5426` (Gemini 4 Neon hunk) and `af37a970` so future port syncs merge cleanly. Default roles and panels are unchanged.
+
 ## 1.21.0-adam.20261126 syncs to Open Pstack 1.21.0 and Cursor pstack 0.15.48's selected changes
 
 Adam's fork at `1.21.0-adam.20261126` merges released Open Pstack 1.21.0 into `adam/release` and adds selected skill changes from Cursor pstack 0.15.37 to 0.15.48 (`b7b93c3`). The fork's front-door gate (active), session-hook flag, cloud installer, `orch` store CLI, verifier additions and `/statechart-diagram` stay. See `FORK.md` for the patch table and `UPSTREAM.md` for each commit left out.
