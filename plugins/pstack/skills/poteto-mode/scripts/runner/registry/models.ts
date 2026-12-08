@@ -174,6 +174,16 @@ export const FAMILIES = [
     defaultEffort: "high",
     upstream: null,
   }),
+  family({
+    name: "gemini-4-neon",
+    label: "Gemini 4 Neon (Antigravity)",
+    provider: "agy",
+    model: "gemini-4-neon",
+    // `agy models`, Antigravity CLI 1.5.18. There is no bare `gemini-4-neon` ID.
+    efforts: { low: "gemini-4-neon-low", medium: "gemini-4-neon-medium", high: "gemini-4-neon-high", xhigh: "gemini-4-neon-xhigh" },
+    defaultEffort: "high",
+    upstream: null,
+  }),
 ] as const;
 export type FamilyName = (typeof FAMILIES)[number]["name"];
 
@@ -219,4 +229,5 @@ export const RELEASED_PAIRS = [
   { pair: "cursor:gemini-3.7-flash", family: "gemini-3.7-flash" },
   { pair: "claude:claude-haiku-5-5", family: "haiku-5-5" },
   { pair: "codex:gpt-6-astra", family: "astra" },
+  { pair: "agy:gemini-4-neon", family: "gemini-4-neon" },
 ] as const satisfies readonly ReleasedPair<FamilyName>[];

@@ -87,4 +87,8 @@ Hand resolutions in the merge: `harness.ts` runs the fork's routed launcher on t
 
 `scripts/sync-port.sh` now also stamps `plugins/pstack/.grok-plugin/plugin.json`, which port 1.21.0 adds, and skips a manifest that a port release lacks; the static check failed on the unstamped Grok version.
 
+## December 7, 2026 update
+
+Registers `agy:gemini-4-neon` (`low`, `medium`, `high`, `xhigh`, default `high`) in `plugins/pstack/skills/poteto-mode/scripts/runner/registry/models.ts` and points Arena Phase B's completion rule to `provider-dispatch.md` (`plugins/pstack/skills/arena/SKILL.md`), matching upstream `ericlitman/open-pstack` commits `3f9d5426` and `af37a970`. Versioned `1.21.0-adam.20261207`. Default roles and panels are unchanged.
+
 The front door stays active: `python3 scripts/front-door.py status` prints `active`, and no `.front-door.json` manifest or router note exists.

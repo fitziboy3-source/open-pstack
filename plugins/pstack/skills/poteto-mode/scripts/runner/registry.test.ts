@@ -106,6 +106,7 @@ describe("registry data", () => {
       ["gemini-3.8-flash", "high"],
       ["composer-2.5", "default"],
       ["gemini-3.7-flash", "high"],
+      ["gemini-4-neon", "high"],
     ]);
     expect(REGISTRY.families.filter((entry) => entry.provider === "claude").map((entry) => [entry.name, entry.model]))
       .toEqual([["fable", "fable"], ["opus", "opus"], ["sonnet", "sonnet"], ["opus-5-5", "claude-opus-5-5"], ["haiku-5-5", "claude-haiku-5-5"]]);
@@ -501,6 +502,18 @@ describe("resolveLane", () => {
     const ultra = resolveLane(request({ parent: "claude", provider: "codex", model: "gpt-6-astra", effort: "ultra" }));
     expect(ultra.adapter.launch.argv(ultra, { sharedGitDir: null, providerSidecar: null }))
       .toEqual(expect.arrayContaining(["gpt-6-astra", 'model_reasoning_effort="ultra"']));
+  });
+
+  it("maps each Gemini 4 Neon effort to its Antigravity model ID and keeps the descriptor's model for the receipt", () => {
+    const neon = (effort = "high") => resolveLane(request({ parent: "claude", provider: "agy", model: "gemini-4-neon", effort }));
+    expect([neon().family?.name, neon().effort]).toEqual(["gemini-4-neon", "high"]);
+    for (const effort of ["low", "medium", "high", "xhigh"]) {
+      const lane = neon(effort);
+      expect([lane.model, lane.cliModel]).toEqual(["gemini-4-neon", `gemini-4-neon-${effort}`]);
+    }
+    for (const effort of ["max", "default"]) {
+      expect(() => neon(effort)).toThrow(`effort ${effort} is not offered for agy:gemini-4-neon; choose one of: low, medium, high, xhigh`);
+    }
   });
 
   it("maps each Devin effort to its CLI model ID and keeps the descriptor's model for the receipt", () => {
